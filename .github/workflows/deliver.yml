@@ -55,6 +55,9 @@ jobs:
     name: Build
     needs: test
     if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      id-token: write
     runs-on: ubuntu-latest
     outputs:
       image: ${{ steps.push.outputs.image }}
@@ -85,6 +88,8 @@ jobs:
     name: Deploy dev
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write
     environment:
       name: dev
       url: ${{ steps.deploy.outputs.url }}
@@ -118,6 +123,8 @@ jobs:
     name: Deploy prod (needs approval)
     needs: [build, deploy-dev]
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write
     environment:
       name: production
       url: ${{ steps.deploy.outputs.url }}
