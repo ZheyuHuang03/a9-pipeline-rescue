@@ -16,7 +16,7 @@ def login(c, user):
 
 
 def test_healthz_is_ok():
-    r = client().get("/healthz")
+    r = client().get("/health")
     assert r.status_code == 200
     assert r.get_json()["status"] == "ok"
 
